@@ -21,12 +21,12 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
-  /* 바탕은 아이보리, 문장이 놓인 자리만 아주 연한 라벤더→블러시 그라데이션 (2026-12-10 수정) */
+  /* 화면 전체에 아주 연한 라벤더→블러시 그라데이션 (2026-12-10 사용자 선택) */
   .hero {
     min-height: calc(100dvh - 4.25rem - 5rem);
     display: grid;
     place-items: center;
-    background: var(--paper);
+    background: linear-gradient(180deg, #f3f3fc 0%, #f8f5fa 55%, #fdf6f6 100%);
     padding-block: clamp(2.5rem, 8vw, 5rem);
   }
   .hero__inner { display: grid; justify-items: center; }
@@ -37,8 +37,7 @@ import Base from '../layouts/Base.astro';
     gap: clamp(1.75rem, 4vw, 2.5rem);
     padding: clamp(2.5rem, 8vw, 4.5rem) clamp(1.25rem, 6vw, 4rem);
     border-radius: 28px;
-    background: linear-gradient(135deg, #f1f1fc 0%, #f6f2fa 50%, #fff3f4 100%);
-    box-shadow: 0 24px 50px -36px rgba(63, 56, 66, 0.35);
+    background: transparent;
   }
   .hero__quote { margin: 0; }
   .hero__quote p {
@@ -51,7 +50,10 @@ import Base from '../layouts/Base.astro';
   }
   /* 의미 단위(구절)마다 줄을 나눔. 좁은 화면에서는 구절 안에서도 단어 단위로 자연스럽게 줄바꿈 */
   .hero__quote span { display: block; text-wrap: balance; }
+  /* 홈 버튼: 연로즈로 한 톤 연하게 (차콜 글자 대비 8.0:1) */
+  .hero__btn { background: var(--soft-rose); }
+  .hero__btn:hover { background: var(--blush); }
   @media (max-width: 30rem) {
-    .hero__btn { padding: 0.6em 1.3em; min-height: 44px; font-size: 0.9rem; }
+    .hero__btn { padding: 0.45em 1.1em; min-height: 40px; font-size: 0.85rem; }
   }
 </style>
