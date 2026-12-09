@@ -1,0 +1,70 @@
+---
+// 이메일 주소를 HTML에 그대로 쓰지 않고(스팸 수집 방지) 화면에서 합쳐 보여주는 링크.
+// 자바스크립트가 꺼진 환경에서는 "아이디 (at) 도메인" 형태로 보입니다.
+import { EMAIL_PARTS } from '../data/site';
+
+interface Props {
+  copyButton?: boolean;
+  class?: string;
+}
+const { copyButton = false, class: className = '' } = Astro.props;
+const encoded = Buffer.from(`${EMAIL_PARTS.user}|${EMAIL_PARTS.domain}`).toString('base64');
+---
+
+<span class:list={['email', className]} data-e={encoded}>
+  <a class="email__link" href="#" data-email-link>
+    <span data-email-text>{EMAIL_PARTS.user} (at) {EMAIL_PARTS.domain}</span>
+  </a>
+  {
+    copyButton && (
+      <button type="button" class="email__copy" data-email-copy hidden>
+        복사
+      </button>
+    )
+  }
+  <span class="email__status visually-hidden" role="status" aria-live="polite"></span>
+</span>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-e]').forEach((el) => {
+    const [user, domain] = atob(el.dataset.e ?? '').split('|');
+    if (!user || !domain) return;
+    const address = `${user}@${domain}`;
+    const link = el.querySelector<HTMLAnchorElement>('[data-email-link]');
+    const text = el.querySelector<HTMLElement>('[data-email-text]');
+    if (link) link.href = `mailto:${address}`;
+    if (text) text.textContent = address;
+
+    const copy = el.querySelector<HTMLButtonElement>('[data-email-copy]');
+    const status = el.querySelector<HTMLElement>('.email__status');
+    if (copy && navigator.clipboard) {
+      copy.hidden = false;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(address);
+          copy.textContent = '복사됨';
+          if (status) status.textContent = '이메일 주소를 복사했습니다.';
+          setTimeout(() => (copy.textContent = '복사'), 2000);
+        } catch {
+          if (status) status.textContent = '복사하지 못했습니다. 주소를 직접 선택해 주세요.';
+        }
+      });
+    }
+  });
+</script>
+
+<style>
+  .email { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+  .email__copy {
+    font: inherit;
+    font-size: 0.875rem;
+    min-height: 36px;
+    padding: 0.2em 0.9em;
+    border-radius: 999px;
+    border: 1px solid var(--pastel-blue);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .email__copy:hover { background: var(--lavender); }
+</style>

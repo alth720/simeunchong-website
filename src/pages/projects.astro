@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import emailLetter from '../assets/project-email-letter.jpg';
+import newYearCard from '../assets/project-new-year-card.png';
+
+const projects = [
+  {
+    no: 1,
+    title: '이메일 편지 서비스',
+    year: '2026',
+    desc: '각자에게 필요한 고유한 글로 찾아갑니다',
+    image: emailLetter,
+    alt: '이메일 편지 서비스 안내 이미지. 창가에 선 작가의 모습 위로 “E-mail Letter, 각자에게 필요한 고유한 글로 찾아갑니다, 오래 들여다본 끝에, 제가 빚은 언어로 찾아가겠습니다”라는 글귀.',
+  },
+  {
+    no: 2,
+    title: '연하장 프로젝트',
+    year: '2026',
+    desc: '사연을 들려주시면 위로와 답장을 보내요.',
+    image: newYearCard,
+    alt: '연하장 프로젝트 안내 그림. 털모자를 쓴 두더지가 굴 속 책상에서 편지를 쓰는 모습과 “연하장 보내요” 글귀.',
+  },
+];
+---
+
+<Base title="Projects" description="심은총 작가가 진행한 프로젝트: 이메일 편지 서비스, 연하장 프로젝트.">
+  <div class="page container">
+    <h1 class="page-title">Projects</h1>
+    <ol class="projects">
+      {
+        projects.map((p, i) => (
+          <li class="split split--media-right project">
+            <div class="project__body">
+              <p class="project__no" aria-hidden="true">{String(p.no).padStart(2, '0')}</p>
+              <h2 class="project__title">
+                <span class="visually-hidden">{p.no}. </span>
+                {p.title}
+              </h2>
+              <p class="project__year">{p.year}</p>
+              <p class="project__desc">{p.desc}</p>
+            </div>
+            <figure class="project__media">
+              <Image
+                src={p.image}
+                alt={p.alt}
+                widths={[360, 560, 800]}
+                quality={72}
+            sizes="(min-width: 48rem) 38vw, 100vw"
+                class="photo"
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+            </figure>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .projects { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(3rem, 8vw, 5rem); }
+  .project { align-items: center; }
+  .project__body { display: grid; gap: 0.5rem; }
+  .project__no { font-family: var(--font-serif); font-size: 2.5rem; color: var(--pink-daisy); line-height: 1; }
+  .project__title { font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
+  .project__year { color: var(--ink-soft); font-size: 0.95rem; letter-spacing: 0.08em; }
+  .project__desc {
+    margin-top: 0.75rem; padding: 1rem 1.25rem;
+    background: var(--blush); border-radius: var(--radius);
+    font-family: var(--font-serif); font-size: 1.1rem;
+  }
+  .project__media { margin: 0; max-width: 24rem; justify-self: center; width: 100%; }
+</style>

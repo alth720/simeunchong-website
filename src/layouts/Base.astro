@@ -1,0 +1,244 @@
+---
+// 모든 페이지가 공유하는 틀: <head>(SEO·Open Graph·파비콘), 상단 메뉴, 하단, 방문 통계.
+// 글꼴: 한글을 100여 개 조각(unicode-range)으로 나눈 파일을 써서, 화면에 실제로 쓰인 글자가 든 조각만 내려받습니다.
+import '../styles/fonts.css';
+import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
+import Email from '../components/Email.astro';
+import { SITE, NAV, LINKS } from '../data/site';
+
+interface Props {
+  title?: string;          // 페이지 제목 (없으면 사이트 이름만)
+  description?: string;    // 검색 결과·공유 미리보기에 보일 설명
+  lang?: 'ko' | 'en';
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  lang = 'ko',
+  ogImage = '/og.png',
+  noindex = false,
+} = Astro.props;
+
+const siteName = `${SITE.nameKo} ${SITE.nameEn}`;
+const fullTitle = title ? `${title} | ${siteName}` : `${siteName} · 작가 웹사이트`;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).href;
+const ogImageUrl = new URL(ogImage, SITE.url).href;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const year = new Date().getFullYear();
+
+// 검색엔진이 '이 사이트는 작가 심은총에 관한 것'임을 이해하도록 돕는 구조화 데이터
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.nameKo,
+  alternateName: SITE.nameEn,
+  jobTitle: '작가',
+  url: SITE.url,
+  sameAs: [LINKS.instagram, LINKS.blog],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content={SITE.nameKo} />
+    <meta name="theme-color" content="#E6E6FA" />
+
+    <!-- 파비콘 -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph: 카카오톡·인스타그램·페이스북 공유 미리보기 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="심은총 Sim Eunchong 워드마크와 작가의 문장" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'ko_KR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="alternate" hreflang="ko" href={`${SITE.url}/`} />
+    <link rel="alternate" hreflang="en" href={`${SITE.url}/en`} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'en' ? 'Skip to content' : '본문 바로가기'}</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="wordmark" href="/" aria-label="심은총 Sim Eunchong, 홈으로">
+          <span class="wordmark__ko">심은총</span>
+          <span class="wordmark__en">Sim Eunchong</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-nav-toggle
+        >
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="visually-hidden">메뉴 열기</span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="주 메뉴" data-nav>
+          <ul>
+            {
+              NAV.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li class="site-nav__lang">
+              {
+                lang === 'en' ? (
+                  <a href="/" lang="ko" hreflang="ko">한국어</a>
+                ) : (
+                  <a href="/en" lang="en" hreflang="en" aria-current={path.startsWith('/en') ? 'page' : undefined}>EN</a>
+                )
+              }
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <ul class="site-footer__links">
+          <li><Email /></li>
+          <li><a href={LINKS.instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (새 창)</span></a></li>
+          <li><a href={LINKS.blog} target="_blank" rel="noopener noreferrer">{lang === 'en' ? 'Naver Blog' : '네이버 블로그'}<span class="visually-hidden"> (새 창)</span></a></li>
+        </ul>
+        <p class="site-footer__copy">© {year} {SITE.nameKo}. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <Analytics />
+
+    <script>
+      // 모바일 메뉴 열고 닫기
+      const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+      const nav = document.querySelector<HTMLElement>('[data-nav]');
+      if (toggle && nav) {
+        const label = toggle.querySelector('.visually-hidden');
+        const set = (open: boolean) => {
+          toggle.setAttribute('aria-expanded', String(open));
+          nav.classList.toggle('is-open', open);
+          if (label) label.textContent = open ? '메뉴 닫기' : '메뉴 열기';
+        };
+        toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+            set(false);
+            toggle.focus();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--pastel-blue);
+  }
+  .site-header__inner {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 4.25rem; gap: 1rem;
+  }
+  .wordmark {
+    display: inline-flex; align-items: baseline; gap: 0.55rem;
+    color: var(--ink); text-decoration: none;
+    font-family: var(--font-serif);
+  }
+  .wordmark__ko { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.06em; }
+  .wordmark__en { font-size: 0.9rem; color: var(--rose-ink); letter-spacing: 0.04em; }
+
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; }
+  .site-nav a {
+    display: block; padding: 0.5rem 0.7rem; border-radius: 999px;
+    color: var(--ink); text-decoration: none; font-size: 0.95rem;
+  }
+  .site-nav a:hover { background: var(--lavender); }
+  .site-nav a[aria-current='page'] { background: var(--blush); box-shadow: inset 0 -2px 0 var(--pink-daisy); }
+  .site-nav__lang a { color: var(--rose-ink); }
+
+  .nav-toggle {
+    display: none;
+    width: 48px; height: 48px; border: 0; border-radius: 12px;
+    background: transparent; cursor: pointer; position: relative;
+  }
+  .nav-toggle__bar,
+  .nav-toggle__bar::before,
+  .nav-toggle__bar::after {
+    position: absolute; left: 13px; width: 22px; height: 2px; background: var(--ink);
+    border-radius: 2px; content: ''; transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .nav-toggle__bar { top: 23px; }
+  .nav-toggle__bar::before { top: -7px; left: 0; }
+  .nav-toggle__bar::after { top: 7px; left: 0; }
+  .nav-toggle[aria-expanded='true'] .nav-toggle__bar { background: transparent; }
+  .nav-toggle[aria-expanded='true'] .nav-toggle__bar::before { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded='true'] .nav-toggle__bar::after { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 52rem) {
+    .nav-toggle { display: block; }
+    .wordmark__en { font-size: 0.8rem; }
+    .site-nav {
+      display: none;
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--paper);
+      border-bottom: 1px solid var(--pastel-blue);
+      box-shadow: 0 16px 30px -20px rgba(63, 56, 66, 0.35);
+    }
+    .site-nav.is-open { display: block; }
+    .site-nav ul { flex-direction: column; padding: 0.75rem 1.25rem 1.25rem; gap: 0.15rem; }
+    .site-nav a { padding: 0.8rem 1rem; font-size: 1.05rem; border-radius: 12px; }
+  }
+
+  .site-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--pastel-blue);
+    background: var(--lavender);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .site-footer__inner {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 0.75rem 1.5rem; padding-block: 1.75rem;
+  }
+  .site-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .site-footer a { color: var(--ink); }
+</style>

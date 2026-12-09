@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="페이지를 찾을 수 없어요" noindex>
+  <div class="page container notfound">
+    <p class="notfound__code" aria-hidden="true">404</p>
+    <h1 class="notfound__title">찾으시는 페이지가 없어요.</h1>
+    <p>주소가 바뀌었거나 사라진 페이지입니다.</p>
+    <a class="btn" href="/">홈으로 돌아가기</a>
+  </div>
+</Base>
+
+<style>
+  .notfound { display: grid; justify-items: center; text-align: center; gap: 1rem; padding-block: clamp(4rem, 12vw, 8rem); }
+  .notfound__code { font-family: var(--font-serif); font-size: 4rem; color: var(--pink-daisy); line-height: 1; }
+  .notfound__title { font-size: clamp(1.4rem, 3.5vw, 1.9rem); }
+  .notfound .btn { margin-top: 1rem; }
+</style>

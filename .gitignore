@@ -1,0 +1,10 @@
+# 빌드 결과물과 설치된 패키지는 저장소에 올리지 않습니다.
+dist/
+.astro/
+node_modules/
+.vercel/
+.env
+.env.*
+npm-debug.log*
+.DS_Store
+Thumbs.db

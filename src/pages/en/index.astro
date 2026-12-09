@@ -1,0 +1,53 @@
+---
+// 영문 소개 1페이지 (초안: 사용자 검토 후 확정). 원문: src/pages/about.astro
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Email from '../../components/Email.astro';
+import profile from '../../assets/profile.jpg';
+---
+
+<Base lang="en" title="About in English" description="Sim Eunchong, writer. Someone who lives every day yet never quite gets used to living.">
+  <div class="page container">
+    <h1 class="page-title">Sim Eunchong</h1>
+    <div class="split about">
+      <figure class="about__photo">
+        <Image
+          src={profile}
+          alt="Sim Eunchong sitting on a wooden bench by a lake, looking back with a smile, with woods and houses behind."
+          widths={[400, 640, 800]}
+          quality={70}
+          sizes="(min-width: 48rem) 40vw, 100vw"
+          class="photo"
+          loading="eager"
+        />
+      </figure>
+      <div class="about__text">
+        <section aria-labelledby="who">
+          <h2 id="who" class="section-title">Who is Sim Eunchong</h2>
+          <p>
+            A person who lives every day yet never quite gets used to living. A person who lingers on scenes most would pass by, and questions what is taken for granted. Treating life itself as the nearest place to do philosophy, never hastily turning its question marks into periods. Curious why humans are so contradictory and yet so lovable, and how we, who can never fully understand one another, might still live together. Someone who mostly writes words that are not cheerful, yet tries to live cheerfully; who reads a world where kindness is hard, and still tries to fill it with kindness. Someone who loves lifting drifting thoughts into reflection, and who enjoys reading hearts, the world and the essence of things as much as the joy of writing.
+          </p>
+        </section>
+        <section aria-labelledby="writing">
+          <h2 id="writing" class="section-title">What writing means</h2>
+          <p>
+            I love shaping into words what I draw up from life. Whether pain or joy, there is a pleasure in giving form to feeling, and I love watching what stirred formlessly inside me meet language and take its own shape. I want to write words that reach people rather than words that dazzle. They need not be grand, as long as they hold sincerity. Rather than relying on technique, I hope to reach you with writing pressed deep with sincerity. If the joy of shaping words is why I write, the hope that my writing reaches someone is why I share it with the world.
+          </p>
+        </section>
+        <section aria-labelledby="links" class="en-links">
+          <h2 id="links" class="section-title">Works &amp; contact</h2>
+          <p>Books and writings (in Korean): <a href="/writing" lang="ko" hreflang="ko">Writing</a></p>
+          <p>Email: <Email /></p>
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about__photo { margin: 0; }
+  .about__text { display: grid; gap: clamp(2rem, 5vw, 3rem); line-height: 1.75; }
+  .about__text .section-title { color: var(--rose-ink); font-size: clamp(1.15rem, 2.6vw, 1.4rem); margin-bottom: 1rem; }
+  .en-links { display: grid; gap: 0.5rem; }
+  @media (min-width: 48rem) { .about__photo { position: sticky; top: 6rem; } }
+</style>
