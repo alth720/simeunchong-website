@@ -43,7 +43,7 @@
 
 ## 2. 환경 설정
 
-- **무엇을**: Windows PC의 `C:\Users\<이름>\Projects\simeunchong-website` 폴더, GitHub 비공개 저장소 `simeunchong-website`, 기본 브랜치 `main`.
+- **무엇을**: Windows PC의 `C:\simeunchong-website` 폴더 (Git 2.49.0, Node.js v24.20.0), GitHub 비공개 저장소 `simeunchong-website`, 기본 브랜치 `main`.
 - **왜**: 승인된 변경만 main에 바로 반영하는 프로젝트 규칙. 비공개여도 Vercel 무료 요금제에서 배포할 수 있습니다.
 - **결과**: 단계별 안내서 [환경 설정 안내서 (Windows)](https://claude.ai/artifact/2RCkurMtzwpHU2trvp4vwM)
 - **근거**: Astro 7.4는 Node.js 22.23.4 이상 필요 (`npm view astro engines`, 2026-12-09 확인).
