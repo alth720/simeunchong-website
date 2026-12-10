@@ -1,24 +1,26 @@
 /* =========================================================
    심은총 작가 웹사이트 · 공통 스타일
-   색: 라벤더 계열(단정함) + 로즈 계열(사랑스러움) + 웜 아이보리 바탕(자연스러움)
-   글꼴: 고운바탕(제목·인용) + 고운돋움(본문)
+   색: 톤다운한 모브·라벤더 계열(차분함) + 웜 아이보리 바탕(자연스러움)  (2026-12-10 변경)
+   글꼴: 마루부리 (전체)  (2026-12-10 변경)
    ========================================================= */
 
 :root {
-  /* 사용자 지정 팔레트에서 선별 */
-  --lavender: #e6e6fa;        /* 라벤더: 주조색 */
-  --pastel-blue: #d5d6ea;     /* 파스텔라이트블루: 선·테두리 */
-  --pink-daisy: #e799a3;      /* 핑크데이지: 포인트 */
-  --soft-rose: #fbcfcd;       /* 연로즈: 포인트 보조 */
-  --blush: #ffe6e8;           /* 블러시: 부드러운 면 */
-  /* 함께 쓰는 평범한 색 */
+  /* 사용자 지정 팔레트에서 선별 (2026-12-10) */
+  --mauve-white: #dfd3e3;     /* 보라빛흰색: 면·호버 */
+  --thistle: #d2b9d3;         /* 퍼플시슬: 포인트 (버튼, 강조선) */
+  --pinocchio: #ebdde2;       /* 라벤더피노키오: 부드러운 포인트 (홈 버튼) */
+  /* 함께 쓰는 색 */
+  --line: #e6dde7;            /* 선·테두리 (보라빛흰색을 바탕 쪽으로 한 단계 옅게) */
+  --mist: #f5eff2;            /* 아주 옅은 면 (라벤더피노키오를 옅게) */
   --paper: #fcfaf8;           /* 웜 아이보리 바탕 */
   --ink: #3f3842;             /* 본문 글자 (바탕 대비 10.9:1) */
-  --ink-soft: #5e5661;        /* 보조 글자 (라벤더 위에서도 4.5:1 이상) */
-  --rose-ink: #a8505e;        /* 링크·라벨 (바탕 대비 5.1:1) */
+  --ink-strong: #2b262e;      /* 강조 문장 */
+  --ink-soft: #5e5661;        /* 보조 글자 (보라빛흰색 위에서도 4.9:1) */
+  --mauve-ink: #7e5a7a;       /* 링크·라벨·작은 제목 (바탕 대비 5.6:1) */
 
-  --font-serif: 'Gowun Batang', 'Noto Serif KR', 'AppleMyungjo', serif;
-  --font-sans: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  /* 제목과 본문 모두 마루부리. 두 이름을 남겨 두어 나중에 본문 글꼴만 바꾸기 쉽게 함 */
+  --font-serif: 'MaruBuri', 'Noto Serif KR', 'AppleMyungjo', serif;
+  --font-sans: 'MaruBuri', 'Noto Serif KR', 'AppleMyungjo', serif;
 
   --max: 68rem;
   --radius: 14px;
@@ -54,11 +56,11 @@ img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; line-height: 1.4; margin: 0; }
 p { margin: 0; }
 
-a { color: var(--rose-ink); text-underline-offset: 0.2em; }
+a { color: var(--mauve-ink); text-underline-offset: 0.2em; }
 a:hover { color: var(--ink); }
 
 :focus-visible {
-  outline: 3px solid var(--pink-daisy);
+  outline: 3px solid var(--thistle);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -92,7 +94,7 @@ main { flex: 1; }
   content: '';
   display: block;
   width: 2.5rem; height: 3px; margin-top: 0.9rem;
-  background: var(--pink-daisy);
+  background: var(--thistle);
   border-radius: 3px;
 }
 .section-title {
@@ -107,17 +109,17 @@ main { flex: 1; }
   padding: 0.8em 1.6em;
   min-height: 48px;                     /* 모바일 터치 영역 */
   border-radius: 999px;
-  background: var(--pink-daisy);
-  color: var(--ink);                    /* 흰 글자는 대비 2.2:1이라 차콜 사용 (5.1:1) */
+  background: var(--thistle);
+  color: var(--ink);                    /* 차콜 글자 (퍼플시슬 위 6.3:1) */
   font-family: var(--font-sans);
   font-size: 1rem;
   text-decoration: none;
   border: 1px solid transparent;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
-.btn:hover { background: var(--soft-rose); color: var(--ink); transform: translateY(-1px); }
-.btn--ghost { background: transparent; border-color: var(--pink-daisy); }
-.btn--ghost:hover { background: var(--blush); }
+.btn:hover { background: var(--pinocchio); color: var(--ink); transform: translateY(-1px); }
+.btn--ghost { background: transparent; border-color: var(--thistle); }
+.btn--ghost:hover { background: var(--mist); }
 .ext::after { content: '↗'; font-size: 0.85em; }
 
 /* ---------- 좌우 2단 (모바일은 위아래) ---------- */
@@ -132,7 +134,7 @@ main { flex: 1; }
 }
 
 .card {
-  background: var(--blush);
+  background: var(--mist);
   border-radius: var(--radius);
   padding: clamp(1.25rem, 4vw, 2.5rem);
 }

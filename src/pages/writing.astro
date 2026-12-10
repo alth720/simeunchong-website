@@ -16,7 +16,7 @@ const chapters = [
 
     <section class="block" aria-labelledby="books">
       <h2 id="books" class="section-title">도서</h2>
-      <article class="split book card">
+      <article class="split book">
         <figure class="book__cover">
           <Image
             src={cover}
@@ -72,17 +72,17 @@ const chapters = [
   .book__cover { margin: 0; max-width: 22rem; justify-self: center; width: 100%; }
   .book__body { display: grid; gap: 1rem; justify-items: start; }
   .book__title { font-size: clamp(1.5rem, 3.5vw, 2rem); }
-  .book__subtitle { font-family: var(--font-serif); color: var(--rose-ink); font-size: 1.1rem; margin-top: -0.5rem; }
+  .book__subtitle { font-family: var(--font-serif); color: var(--mauve-ink); font-size: 1.1rem; margin-top: -0.5rem; }
   .book__desc { margin-block: 0.5rem 0.75rem; }
 
   .writings { display: grid; gap: 1.75rem; justify-items: start; }
-  .chapters { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--pastel-blue); }
-  .chapters li { border-bottom: 1px solid var(--pastel-blue); }
+  .chapters { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--line); }
+  .chapters li { border-bottom: 1px solid var(--line); }
   .chapters a {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     padding: 1.1rem 0.25rem; min-height: 48px;
     font-family: var(--font-serif); font-size: 1.1rem;
     color: var(--ink); text-decoration: none;
   }
-  .chapters a:hover { color: var(--rose-ink); background: linear-gradient(90deg, var(--blush), transparent); }
+  .chapters a:hover { color: var(--mauve-ink); background: linear-gradient(90deg, var(--mist), transparent); }
 </style>

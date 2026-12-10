@@ -2,7 +2,7 @@
   "name": "심은총 Sim Eunchong",
   "short_name": "심은총",
   "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }],
-  "theme_color": "#E6E6FA",
+  "theme_color": "#DFD3E3",
   "background_color": "#FCFAF8",
   "display": "browser"
 }

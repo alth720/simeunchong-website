@@ -21,12 +21,12 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
-  /* 화면 전체에 아주 연한 라벤더→블러시 그라데이션 (2026-12-10 사용자 선택) */
+  /* 화면 전체에 아주 연한 보라빛흰색→라벤더피노키오→아이보리 그라데이션 (2026-12-10) */
   .hero {
     min-height: calc(100dvh - 4.25rem - 5rem);
     display: grid;
     place-items: center;
-    background: linear-gradient(180deg, #f3f3fc 0%, #f8f5fa 55%, #fdf6f6 100%);
+    background: linear-gradient(180deg, #f2ecf4 0%, #f7f2f6 55%, #fbf7f8 100%);
     padding-block: clamp(2.5rem, 8vw, 5rem);
   }
   .hero__inner { display: grid; justify-items: center; }
@@ -45,14 +45,14 @@ import Base from '../layouts/Base.astro';
     font-size: clamp(1.05rem, 2.6vw, 1.65rem);
     line-height: 1.95;
     letter-spacing: 0.01em;
-    color: #2b262e;          /* 본문보다 한 단계 진하게 */
+    color: var(--ink-strong);          /* 본문보다 한 단계 진하게 */
     font-weight: 700;
   }
   /* 의미 단위(구절)마다 줄을 나눔. 좁은 화면에서는 구절 안에서도 단어 단위로 자연스럽게 줄바꿈 */
   .hero__quote span { display: block; text-wrap: balance; }
-  /* 홈 버튼: 연로즈로 한 톤 연하게 (차콜 글자 대비 8.0:1) */
-  .hero__btn { background: var(--soft-rose); }
-  .hero__btn:hover { background: var(--blush); }
+  /* 홈 버튼: 라벤더피노키오로 한 톤 연하게 (차콜 글자 대비 8.6:1) */
+  .hero__btn { background: var(--pinocchio); }
+  .hero__btn:hover { background: var(--mauve-white); }
   @media (max-width: 30rem) {
     .hero__btn { padding: 0.45em 1.1em; min-height: 40px; font-size: 0.85rem; }
   }

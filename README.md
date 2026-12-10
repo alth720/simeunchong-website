@@ -12,17 +12,17 @@
 
 ## 1. 디자인
 
-### 색상
-- **무엇을**: 지정된 11색 중 라벤더 #E6E6FA, 파스텔라이트블루 #D5D6EA, 핑크데이지 #E799A3, 연로즈 #FBCFCD, 블러시 #FFE6E8 5색을 골랐습니다. 바탕 웜 아이보리 #FCFAF8, 글자 차콜 #3F3842, 링크 말린 장미 #A8505E를 더했습니다.
-- **왜**: 라벤더 계열은 '단정함', 로즈 계열은 '사랑스러움·따뜻함', 순백 대신 아이보리 바탕은 종이 같은 '자연스러움'을 냅니다. 라벤더블루·미스티로즈·핑크버블껌·로즈는 고른 색과 거의 같아 구분이 안 되고, 실버화이트·라이트스틸그레이는 차가운 회색이라 뺐습니다.
-- **결과**: 본문 글자 대비 10.9:1(바탕), 9.2:1(라벤더), 링크 5.1:1, 버튼 글자 5.1:1.
-- **근거**: [WCAG 2.2 대비 기준 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)(본문 4.5:1 이상). 핑크데이지 버튼에 흰 글자는 2.2:1이라 차콜 글자를 씀. 계산값은 `src/styles/global.css` 주석에 기록.
+### 색상 (2026-12-10 변경)
+- **무엇을**: 처음 고른 라벤더·로즈 팔레트를 톤다운한 모브 계열로 바꿨습니다. 사용자가 제시한 3색 중 보라빛흰색 #DFD3E3(면·호버), 퍼플시슬 #D2B9D3(버튼·강조선), 라벤더피노키오 #EBDDE2(홈 버튼)를 모두 쓰되 역할을 나눴고, 선 #E6DDE7, 옅은 면 #F5EFF2, 링크·작은 제목 #7E5A7A, 하단 보랏빛 회색 #ECE8EC를 더했습니다. 바탕 아이보리 #FCFAF8와 글자 차콜 #3F3842는 유지했습니다.
+- **왜**: 사용자 요청 "톤다운돼서 차분하되 칙칙하지 않게". 세 색은 명도가 비슷해 한 화면에서 섞여도 튀지 않고, 아이보리 바탕이 따뜻함을 지켜 칙칙해지지 않습니다. 이전 링크색(장미색)은 새 팔레트와 어긋나 같은 계열의 짙은 모브로 바꿨습니다.
+- **결과**: 본문 10.9:1, 링크 5.6:1(바탕)·4.8:1(하단), 버튼 글자 6.3:1(퍼플시슬)·8.6:1(라벤더피노키오), 보조 글자 5.8:1(하단).
+- **근거**: [WCAG 2.2 대비 기준 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)(본문 4.5:1 이상). 이전 팔레트(라벤더 #E6E6FA, 핑크데이지 #E799A3 등)는 git 기록에 남아 있습니다.
 
-### 글꼴
-- **무엇을**: 제목·워드마크·인용에 고운바탕, 본문·메뉴에 고운돋움.
-- **왜**: 같은 디자이너가 한 쌍으로 만든 글꼴이라 섞어도 조화롭고, 둥근 획이 '수수하고 단정하며 사랑스러운' 느낌에 맞습니다. 마루부리, 나눔명조+나눔고딕, 함렛+프리텐다드와 비교해 골랐습니다(설계 문서 참고).
-- **결과**: 글꼴 파일을 사이트 안에 직접 넣고(외부 서버 호출 없음), 한글을 100여 개 조각으로 나눠 화면에 쓰인 글자 조각만 내려받습니다.
-- **근거**: 두 글꼴 모두 [SIL Open Font License](https://openfontlicense.org/) (상업적 사용 가능). [Fontsource 고운바탕](https://fontsource.org/fonts/gowun-batang).
+### 글꼴 (2026-12-10 변경)
+- **무엇을**: 사이트 전체(제목·본문·메뉴)와 직접 만든 이미지(편지지, 공유 이미지, 파비콘)를 모두 마루부리로 바꿨습니다. 굵기는 Regular(400)와 Bold(700) 두 가지.
+- **왜**: 사용자 요청. 처음 설계안에서도 비교했던 후보로, 화면에서 선명하고 부드러운 현대 명조입니다.
+- **결과**: 원본은 굵기 하나에 약 820KB라, 한글을 93개 조각으로 나눈 woff2(`public/fonts/maruburi/`, 186개 파일)로 만들어 화면에 쓰인 글자 조각만 내려받게 했습니다. 첫 화면 전송량 약 270~560KB.
+- **근거**: [네이버 마루부리](https://hangeul.naver.com/font), SIL Open Font License 1.1. 원본 파일은 npm 패키지 `@kfonts/maruburi`, 조각 생성은 `scripts/build-maruburi.py`(조각 경계 `scripts/unicode-ranges.json`).
 
 ### 화면 구조
 - **무엇을**: 메뉴마다 페이지를 나눴습니다: `/`, `/about`, `/writing`, `/projects`, `/channels`, `/contact`, 영문 `/en`, 그리고 404.
@@ -41,8 +41,10 @@
 | 홈 바탕 (12-10 수정) | 화면 전체에 아주 연한 라벤더(#F3F3FC)→블러시(#FDF6F6) 그라데이션. 카드 안과 비교 후 사용자가 선택 |
 | 홈 문장 (12-10 수정) | 따옴표(“ ”) 추가, 글자 크기 축소(PC 1.65rem·모바일 1.05rem), 굵게·더 진한 색(#2B262E, 대비 13.4:1) |
 | 홈 버튼 (12-10 수정) | 색을 핑크데이지 → 연로즈 #FBCFCD로 연하게 (차콜 글자 대비 8.0:1). 모바일 크기 높이 56→40px, 글자 13.6px |
+| Writing 도서 (12-10 수정) | 표지·소개를 감싸던 색 카드를 없애고 바탕에 그대로 놓음 |
+| About 소개글 (12-10 교체) | 새 작가 소개(원문 그대로)로 교체. 첫 문장 '화려한 글보다 닿는 글을 쓰고 싶어요.'를 본문보다 살짝 크게(1.2rem)·굵게·모브색으로. 영문 페이지도 새 소개글 번역 초안으로 교체 |
 | Channels·Contact 문구 (12-10 수정) | Channels 문장에 따옴표(“ ”) 추가, 두 화면 대표 문장을 굵고 진한 색(#2B262E)으로 |
-| 하단 색 (12-10 수정) | 라벤더 → 연한 모브 회색 #EFEDF0 (보조 글자 대비 6.1:1, 링크 4.5:1) |
+| 하단 색 (12-10 수정) | 라벤더 → 연한 모브 회색 #EFEDF0 → (톤다운 팔레트에 맞춰) 보랏빛 회색 #ECE8EC |
 | 추가 요소 | 영문 소개, 파비콘, 공유 이미지, 404, 저작권 표기, 이메일 수집 방지, 이메일 복사 버튼, 접근성 장치 모두 추가 |
 
 ---
@@ -75,7 +77,8 @@ src/
   pages/                메뉴별 페이지 (index, about, writing, projects, channels, contact, en/index, 404)
   assets/               원본 사진 (빌드 때 WebP로 자동 변환)
   styles/global.css     색·글꼴·버튼·2단 레이아웃
-  styles/fonts.css      글꼴 조각 목록 (scripts/build-fonts-css.mjs로 생성)
+  styles/fonts.css      마루부리 조각 목록 (scripts/build-maruburi.py로 생성)
+public/fonts/maruburi/  마루부리 조각 woff2
 public/                 파비콘, 공유 이미지(og.png), robots.txt
 scripts/                편지지·공유 이미지·파비콘 생성, 글꼴 CSS 생성 스크립트
 ```
@@ -89,7 +92,7 @@ scripts/                편지지·공유 이미지·파비콘 생성, 글꼴 CS
 ### 직접 만든 이미지
 - **무엇을**: Contact 편지지(연한 라벤더, '함께 나누고 싶은 이야기를 기다립니다.'), 공유 미리보기 이미지(1200×630), 파비콘('은' 한 글자, 로고 아님).
 - **왜**: 편지지는 사용자 요청. 공유 이미지는 카카오톡·인스타그램 링크 미리보기용. 파비콘은 브라우저 탭 아이콘.
-- **결과**: `scripts/generate-images.py`로 생성 (고운바탕 글꼴 사용). 다시 만들려면 `FONT_DIR=<TTF 폴더> python3 scripts/generate-images.py <출력 폴더>`.
+- **결과**: `scripts/generate-images.py`로 생성 (마루부리 글꼴 사용). 다시 만들려면 `npm install` 후 `python3 scripts/generate-images.py <출력 폴더>`.
 
 ### SEO · Open Graph
 - **무엇을**: 페이지별 제목·설명, canonical 주소, Open Graph·트위터 카드, sitemap.xml, robots.txt, 작가 구조화 데이터(schema.org Person), 한/영 hreflang.
@@ -129,6 +132,7 @@ scripts/                편지지·공유 이미지·파비콘 생성, 글꼴 CS
 
 | 날짜 | 변경 파일 | 실행 명령어 | 검증 |
 | --- | --- | --- | --- |
+| 2026-12-10 | `src/styles/global.css`, `src/styles/fonts.css`, `public/fonts/maruburi/*`, `src/pages/*.astro`, `src/layouts/Base.astro`, `scripts/build-maruburi.py`, `scripts/generate-images.py`, 이미지 4종, `package.json` | `npm i -D @kfonts/maruburi`, `npm uninstall @fontsource/gowun-*`, `python3 scripts/build-maruburi.py`, `python3 scripts/generate-images.py`, `npm run build`, 8페이지 PC·모바일 캡처 | 가로 넘침 0, 첫 화면 270~560KB |
 | 2026-12-10 | `src/pages/channels.astro`, `src/pages/contact.astro`, `README.md` | `npm run build`, 두 화면 PC·모바일 캡처 | 따옴표·굵기 반영, 가로 넘침 없음 |
 | 2026-12-10 | `src/pages/index.astro`, `README.md` | `npm run build`, 홈 PC·모바일 캡처, 버튼 크기 측정 | 전체 그라데이션 적용, 버튼 40px·연로즈 확인 |
 | 2026-12-10 | `src/pages/index.astro`, `src/layouts/Base.astro`, `README.md` | `npm run build`, 홈 PC·모바일 캡처, 버튼 크기 측정 | 홈 두 안(A 전체 그라데이션, B 카드) 캡처 비교 후 B 적용 |

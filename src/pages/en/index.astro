@@ -6,7 +6,7 @@ import Email from '../../components/Email.astro';
 import profile from '../../assets/profile.jpg';
 ---
 
-<Base lang="en" title="About in English" description="Sim Eunchong, writer. Someone who lives every day yet never quite gets used to living.">
+<Base lang="en" title="About in English" description="Sim Eunchong, writer. I want to write words that reach people, not words that dazzle.">
   <div class="page container">
     <h1 class="page-title">Sim Eunchong</h1>
     <div class="split about">
@@ -22,18 +22,17 @@ import profile from '../../assets/profile.jpg';
         />
       </figure>
       <div class="about__text">
-        <section aria-labelledby="who">
-          <h2 id="who" class="section-title">Who is Sim Eunchong</h2>
-          <p>
-            A person who lives every day yet never quite gets used to living. A person who lingers on scenes most would pass by, and questions what is taken for granted. Treating life itself as the nearest place to do philosophy, never hastily turning its question marks into periods. Curious why humans are so contradictory and yet so lovable, and how we, who can never fully understand one another, might still live together. Someone who mostly writes words that are not cheerful, yet tries to live cheerfully; who reads a world where kindness is hard, and still tries to fill it with kindness. Someone who loves lifting drifting thoughts into reflection, and who enjoys reading hearts, the world and the essence of things as much as the joy of writing.
-          </p>
-        </section>
-        <section aria-labelledby="writing">
-          <h2 id="writing" class="section-title">What writing means</h2>
-          <p>
-            I love shaping into words what I draw up from life. Whether pain or joy, there is a pleasure in giving form to feeling, and I love watching what stirred formlessly inside me meet language and take its own shape. I want to write words that reach people rather than words that dazzle. They need not be grand, as long as they hold sincerity. Rather than relying on technique, I hope to reach you with writing pressed deep with sincerity. If the joy of shaping words is why I write, the hope that my writing reaches someone is why I share it with the world.
-          </p>
-        </section>
+        <!-- 2026-12-10 새 작가 소개(src/pages/about.astro)의 영어 번역 초안 -->
+        <h2 class="about__lead">I want to write words that reach people, not words that dazzle.</h2>
+        <p>
+          I love shaping into words what I draw up from life. I enjoy the pleasure of giving form to feelings, and the play of lifting drifting thoughts into reflection. Watching what stirred formlessly inside me meet language and take its own shape, I sometimes feel as if a medal of usefulness were pinned to my heart.
+        </p>
+        <p>
+          It need not be grand, as long as it holds sincerity. Rather than relying on technique, I want to reach someone with writing pressed full of sincerity.
+        </p>
+        <p>
+          If the joy of shaping words is why I write, the wish to reach someone is why I bring into the world writing that would be enough even if only I read it.
+        </p>
         <section aria-labelledby="links" class="en-links">
           <h2 id="links" class="section-title">Works &amp; contact</h2>
           <p>Books and writings (in Korean): <a href="/writing" lang="ko" hreflang="ko">Writing</a></p>
@@ -46,8 +45,9 @@ import profile from '../../assets/profile.jpg';
 
 <style>
   .about__photo { margin: 0; }
-  .about__text { display: grid; gap: clamp(2rem, 5vw, 3rem); line-height: 1.75; }
-  .about__text .section-title { color: var(--rose-ink); font-size: clamp(1.15rem, 2.6vw, 1.4rem); margin-bottom: 1rem; }
+  .about__text { display: grid; gap: 1.25rem; line-height: 1.75; }
+  .about__lead { font-size: 1.2rem; font-weight: 700; color: var(--mauve-ink); line-height: 1.6; margin-bottom: 0.25rem; }
+  .en-links { margin-top: 1.5rem; }
   .en-links { display: grid; gap: 0.5rem; }
   @media (min-width: 48rem) { .about__photo { position: sticky; top: 6rem; } }
 </style>

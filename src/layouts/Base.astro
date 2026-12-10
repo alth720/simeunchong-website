@@ -53,7 +53,7 @@ const personJsonLd = {
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content={SITE.nameKo} />
-    <meta name="theme-color" content="#E6E6FA" />
+    <meta name="theme-color" content="#DFD3E3" />
 
     <!-- 파비콘 -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -172,7 +172,7 @@ const personJsonLd = {
     position: sticky; top: 0; z-index: 50;
     background: color-mix(in srgb, var(--paper) 88%, transparent);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--pastel-blue);
+    border-bottom: 1px solid var(--line);
   }
   .site-header__inner {
     display: flex; align-items: center; justify-content: space-between;
@@ -184,16 +184,16 @@ const personJsonLd = {
     font-family: var(--font-serif);
   }
   .wordmark__ko { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.06em; }
-  .wordmark__en { font-size: 0.9rem; color: var(--rose-ink); letter-spacing: 0.04em; }
+  .wordmark__en { font-size: 0.9rem; color: var(--mauve-ink); letter-spacing: 0.04em; }
 
   .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; }
   .site-nav a {
     display: block; padding: 0.5rem 0.7rem; border-radius: 999px;
     color: var(--ink); text-decoration: none; font-size: 0.95rem;
   }
-  .site-nav a:hover { background: var(--lavender); }
-  .site-nav a[aria-current='page'] { background: var(--blush); box-shadow: inset 0 -2px 0 var(--pink-daisy); }
-  .site-nav__lang a { color: var(--rose-ink); }
+  .site-nav a:hover { background: var(--mauve-white); }
+  .site-nav a[aria-current='page'] { background: var(--mist); box-shadow: inset 0 -2px 0 var(--thistle); }
+  .site-nav__lang a { color: var(--mauve-ink); }
 
   .nav-toggle {
     display: none;
@@ -220,7 +220,7 @@ const personJsonLd = {
       display: none;
       position: absolute; left: 0; right: 0; top: 100%;
       background: var(--paper);
-      border-bottom: 1px solid var(--pastel-blue);
+      border-bottom: 1px solid var(--line);
       box-shadow: 0 16px 30px -20px rgba(63, 56, 66, 0.35);
     }
     .site-nav.is-open { display: block; }
@@ -230,8 +230,8 @@ const personJsonLd = {
 
   .site-footer {
     margin-top: auto;
-    border-top: 1px solid #e4e1e6;
-    background: #efedf0;      /* 라벤더·연로즈와 어울리는 연한 모브 회색 (2026-12-10 수정) */
+    border-top: 1px solid #e3dee4;
+    background: #ece8ec;      /* 모브 계열과 어울리는 연한 보랏빛 회색 (2026-12-10 변경) */
     font-size: 0.9rem;
     color: var(--ink-soft);
   }
