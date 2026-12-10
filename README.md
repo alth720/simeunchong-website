@@ -132,6 +132,7 @@ scripts/                편지지·공유 이미지·파비콘 생성, 글꼴 CS
 
 | 날짜 | 변경 파일 | 실행 명령어 | 검증 |
 | --- | --- | --- | --- |
+| 2026-12-10 | `src/pages/channels.astro`, `README.md` | `npm run build`, Channels PC·모바일 캡처 | 색 카드 제거(배경 그라데이션 없앰), 가로 넘침 없음 |
 | 2026-12-10 | `src/styles/global.css`, `src/styles/fonts.css`, `public/fonts/maruburi/*`, `src/pages/*.astro`, `src/layouts/Base.astro`, `scripts/build-maruburi.py`, `scripts/generate-images.py`, 이미지 4종, `package.json` | `npm i -D @kfonts/maruburi`, `npm uninstall @fontsource/gowun-*`, `python3 scripts/build-maruburi.py`, `python3 scripts/generate-images.py`, `npm run build`, 8페이지 PC·모바일 캡처 | 가로 넘침 0, 첫 화면 270~560KB |
 | 2026-12-10 | `src/pages/channels.astro`, `src/pages/contact.astro`, `README.md` | `npm run build`, 두 화면 PC·모바일 캡처 | 따옴표·굵기 반영, 가로 넘침 없음 |
 | 2026-12-10 | `src/pages/index.astro`, `README.md` | `npm run build`, 홈 PC·모바일 캡처, 버튼 크기 측정 | 전체 그라데이션 적용, 버튼 40px·연로즈 확인 |

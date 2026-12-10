@@ -6,7 +6,7 @@ import { LINKS } from '../data/site';
 <Base title="Channels" description="명랑하지 않은 글을 주로 쓰지만 실삶에선 명랑하게 살아내려는 사람. 심은총 작가의 인스타그램과 네이버 블로그.">
   <div class="page container">
     <h1 class="page-title">Channels</h1>
-    <div class="channels card">
+    <div class="channels">
       <p class="channels__lead">“명랑하지 않은 글을 주로 쓰지만<br class="br-sm" /> 실삶에선 명랑하게 살아내려는 사람”</p>
       <h2 class="channels__label">작가의 일상 구경하기</h2>
       <ul class="channels__list">
@@ -28,8 +28,7 @@ import { LINKS } from '../data/site';
 <style>
   .channels {
     display: grid; justify-items: center; text-align: center; gap: 1.5rem;
-    padding-block: clamp(2.5rem, 7vw, 4.5rem);
-    background: linear-gradient(160deg, var(--mauve-white), var(--mist));
+    padding-block: clamp(1.5rem, 5vw, 3rem);
   }
   .channels__lead { font-family: var(--font-serif); font-size: clamp(1.15rem, 3vw, 1.55rem); line-height: 1.8; text-wrap: balance; font-weight: 700; color: var(--ink-strong); }
   .channels__label { font-family: var(--font-sans); font-weight: 400; font-size: 1rem; color: var(--ink-soft); margin-top: 0.5rem; }
