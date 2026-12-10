@@ -25,9 +25,10 @@ const {
 
 const siteName = `${SITE.nameKo} ${SITE.nameEn}`;
 const fullTitle = title ? `${title} | ${siteName}` : `${siteName} · 작가 웹사이트`;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', SITE.url).href;
+// build.format 'file' 때문에 빌드 중 주소가 /about.html, /index.html 형태라서 .html·index를 떼고 실제 주소로 맞춤
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(path, SITE.url).href;
 const ogImageUrl = new URL(ogImage, SITE.url).href;
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 const year = new Date().getFullYear();
 

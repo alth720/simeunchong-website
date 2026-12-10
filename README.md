@@ -114,6 +114,7 @@ scripts/                편지지·공유 이미지·파비콘 생성, 글꼴 CS
 
 | 날짜 | 항목 | 방법 | 결과 |
 | --- | --- | --- | --- |
+| 2026-12-10 | `src/layouts/Base.astro`, `README.md` | 실제 주소 점검(브라우저 fetch), `npm run build` | canonical·og:url의 `.html` 제거, 홈 메뉴 현재 표시 수정, 배포 섹션 작성 |
 | 2026-12-09 | 빌드 | `npm run build` | 8페이지 생성, 오류 0 |
 | 2026-12-09 | 반응형 | Chrome 375px(휴대폰)·1440px(PC) 전체 화면 캡처 | 8페이지 모두 가로 넘침 없음 |
 | 2026-12-09 | 첫 화면 용량 | 페이지별 전송량 측정 (CSS는 gzip 기준) | 홈 357KB, About 564KB, Writing 520KB, Projects 511KB, Channels 332KB, Contact 355KB, EN 370KB |
@@ -124,7 +125,23 @@ scripts/                편지지·공유 이미지·파비콘 생성, 글꼴 CS
 
 ## 5. 배포
 
-(배포 단계에서 채웁니다: Vercel 연결, simeunchong.com 구매, www → 대표 주소 리디렉션, Web Analytics)
+- **무엇을**: GitHub `main`을 Vercel 프로젝트에 연결해 push할 때마다 자동 배포되게 했습니다. 도메인 `simeunchong.com`은 Vercel에서 직접 구매했습니다. 대표 주소는 www 없는 `simeunchong.com`(Production)이고, `www.simeunchong.com`은 308 영구 리디렉션으로 대표 주소로 보냅니다. 방문 통계는 Vercel Web Analytics를 켜고 재배포했습니다.
+- **왜**: 프로젝트 지침(대표 도메인 www 없음, www는 리디렉션, 통계는 Vercel Web Analytics). 주소를 하나로 모으면 검색엔진이 같은 페이지를 두 번 세지 않습니다. 308은 "영구 이동"이라 검색 점수가 대표 주소로 옮겨갑니다.
+- **결과 (2026-12-10 실제 주소 점검)**:
+
+| 항목 | 결과 |
+| --- | --- |
+| `https://www.simeunchong.com/about` 접속 | `https://simeunchong.com/about`으로 이동 ✅ |
+| 7개 페이지 (`/`, `/about`, `/writing`, `/projects`, `/channels`, `/contact`, `/en`) | 모두 200 ✅ |
+| 없는 주소 (`/nope`) | 404 페이지 ✅ |
+| `/about.html` | 확장자 없는 주소로 리디렉션 (`cleanUrls`) ✅ |
+| `robots.txt`, `sitemap-index.xml`, `sitemap-0.xml` | 200, 사이트맵에 7개 주소 ✅ |
+| `og.png`, `favicon.ico`, `site.webmanifest` | 200 ✅ |
+| Web Analytics 스크립트 | 200 (켜짐) ✅ |
+| 글꼴 | 마루부리 적용 ✅ |
+| canonical 주소 | 처음엔 `/about.html`처럼 `.html`이 붙어 있었음 → `src/layouts/Base.astro`에서 수정 후 재배포 |
+
+- **근거**: [Vercel 도메인 리디렉션](https://vercel.com/docs/projects/domains/deploying-and-redirecting), [Vercel Web Analytics](https://vercel.com/docs/analytics), [Google canonical 안내](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
 
 ---
 
