@@ -69,7 +69,7 @@
 | 언어 전환 | `🌐 English` / `🌐 한국어`, 메뉴 밖 헤더에 늘 표시, 같은 페이지의 다른 언어판으로 이동. 모든 페이지 영어판 |
 | 홈 버튼 | '작가 소개 보러 가기' → About. 흰 바탕 + 모브 테두리(#7E5A7A)로 누르는 버튼처럼 |
 | 홈 화면 | 문장과 버튼만 (사진·이름·한 줄 소개를 더했던 안은 되돌림) |
-| 홈 하단 | 홈 화면에서만 하단 바탕을 위 메뉴와 같은 아이보리 #FCFAF8로, 위쪽에 퍼플시슬 #D2B9D3 선으로 구분. 다른 페이지는 보랏빛 회색 그대로 |
+| 홈 하단 | 아이보리+선 안을 시험했으나 취소, 모든 페이지 보랏빛 회색 #ECE8EC 그대로 |
 | 〈엉터리 일기예보〉 | 사용자가 보낸 표지 사용, 링크 short.millie.co.kr/pu9vfs8 확인 |
 | Writing | 종류 구분 없이 최신순 한 목록(연하장 프로젝트 → 〈엉터리 일기예보〉 → 《잘 왔수다》 → 이메일 편지 서비스). 구분은 상태(● 연재 중)와 제목 괄호로. 누르는 것은 모두 오른쪽, '작품 소개 더 보기'는 '밀리로드에서 읽기' 바로 위. 회차 목록·보라 알약 버튼 삭제. 날짜·〈엉터리 일기예보〉 소개는 사용자가 보낸 참고 화면 기준 |
 | Contact | '전자우편 이메일:' 글자와 '복사' 버튼 삭제. 이메일·블로그·인스타그램을 더 크고 진한 색 아이콘과 함께. 이메일은 mailto, 나머지는 새 창 |
@@ -189,7 +189,7 @@ scripts/                글꼴 서브셋 생성·검사, 편지지·공유 카�
 
 | 날짜 | 변경 파일 | 실행 명령어 | 검증 |
 | --- | --- | --- | --- |
-| 2026-12-12 | `src/components/views/HomeView.astro`, `src/layouts/Base.astro`, `src/data/works.ts`, `src/assets/book-forecast.jpg`, `src/styles/fonts.css`, `public/fonts/*`, `README.md` | `npm run fonts`, 390/1280px 9페이지 캡처 | 홈은 문장·버튼만, 홈 하단 아이보리+퍼플시슬 선, 〈엉터리 일기예보〉 표지 적용, 가로 넘침 0 |
+| 2026-12-12 | `src/components/views/HomeView.astro`, `src/layouts/Base.astro`, `src/data/works.ts`, `src/assets/book-forecast.jpg`, `src/styles/fonts.css`, `public/fonts/*`, `README.md` | `npm run fonts`, 390/1280px 9페이지 캡처 | 홈은 문장·버튼만, 〈엉터리 일기예보〉 표지 적용, 가로 넘침 0. 홈 하단 아이보리 안은 취소(원래 색) |
 | 2026-12-12 | `src/data/site.ts`, `src/data/works.ts`, `src/layouts/Base.astro`, `src/components/views/*`, `src/pages/**`, `vercel.json`, `astro.config.mjs`, `package.json`, `scripts/subset-fonts.py`, `scripts/check-font-chars.mjs`, `scripts/generate-images.py`, `public/fonts/*`, `public/og-card.jpg` (삭제: projects·channels 페이지, Email.astro, 글꼴 조각 186개, og.png) | `python3 scripts/subset-fonts.py`, `python3 scripts/generate-images.py`, `npm run build`, Lighthouse 3회×2페이지×전후, JS 끔 검사, 글꼴 캐시·깜빡임 측정, 390/1280px 캡처 | 위 검증 기록 2026-12-12 |
 | 2026-12-10 | `src/layouts/Base.astro`, `README.md` | 실제 주소 점검(브라우저 fetch), `npm run build` | canonical·og:url의 `.html` 제거, 홈 메뉴 현재 표시 수정, 배포 섹션 작성 |
 | 2026-12-10 | `src/pages/channels.astro`, `README.md` | `npm run build`, Channels PC·모바일 캡처 | 색 카드 제거(배경 그라데이션 없앰), 가로 넘침 없음 |
