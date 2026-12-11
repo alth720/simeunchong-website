@@ -140,7 +140,7 @@ const personJsonLd = {
       <slot />
     </main>
 
-    <footer class="site-footer">
+    <footer class:list={['site-footer', { 'site-footer--home': bare === '/' }]}>
       <div class="container site-footer__inner">
         <div class="site-footer__info">
           <p class="site-footer__name">{lang === 'en' ? SITE.nameEn : SITE.nameKo}</p>
@@ -271,6 +271,11 @@ const personJsonLd = {
     background: #ece8ec;
     font-size: 0.875rem;
     color: var(--ink-soft);
+  }
+  /* 홈 화면만: 하단 바탕을 위 메뉴 바탕(아이보리)과 같게, 대신 퍼플시슬 선으로 구분 (2026-12-12) */
+  .site-footer--home {
+    background: var(--paper);
+    border-top: 1px solid var(--thistle);
   }
   .site-footer__inner {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;

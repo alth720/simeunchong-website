@@ -7,6 +7,7 @@ import { LINKS } from './site';
 import newYearCard from '../assets/project-new-year-card.png';
 import jalwatsuda from '../assets/book-jalwatsuda.jpg';
 import emailLetter from '../assets/project-email-letter.jpg';
+import forecast from '../assets/book-forecast.jpg';
 
 type T = Record<Lang, string>;
 
@@ -51,8 +52,11 @@ export const WORKS: Work[] = [
     },
     ongoing: true,
     link: LINKS.millieRoadWritings,
-    // 표지 이미지가 아직 없어 임시 표지를 보여줍니다. 받으면 src/assets/에 넣고 image: 로 연결하세요.
-    alt: { ko: '〈엉터리 일기예보〉 표지', en: 'Cover of A Faulty Forecast' },
+    image: forecast,
+    alt: {
+      ko: '〈엉터리 일기예보〉 표지. 비와 햇살이 함께 내리는 봄날 풀밭에서, 투명 우산을 든 여자가 소풍 돗자리에 앉아 하늘을 올려다본다. 저자 은총.',
+      en: 'Cover of A Faulty Forecast: on a spring meadow under both rain and sunlight, a woman holding a clear umbrella sits on a picnic blanket and looks up at the sky.',
+    },
   },
   {
     id: 'jalwatsuda',
