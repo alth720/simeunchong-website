@@ -1,53 +1,9 @@
 ---
-// 영문 소개 1페이지 (초안: 사용자 검토 후 확정). 원문: src/pages/about.astro
-import { Image } from 'astro:assets';
+// 영어판 Home. 내용은 src/components/views/HomeView.astro 에서 두 언어를 함께 관리합니다.
 import Base from '../../layouts/Base.astro';
-import Email from '../../components/Email.astro';
-import profile from '../../assets/profile.jpg';
+import HomeView from '../../components/views/HomeView.astro';
 ---
 
-<Base lang="en" title="About in English" description="Sim Eunchong, writer. I want to write words that reach people, not words that dazzle.">
-  <div class="page container">
-    <h1 class="page-title">Sim Eunchong</h1>
-    <div class="split about">
-      <figure class="about__photo">
-        <Image
-          src={profile}
-          alt="Sim Eunchong sitting on a wooden bench by a lake, looking back with a smile, with woods and houses behind."
-          widths={[400, 640, 800]}
-          quality={70}
-          sizes="(min-width: 48rem) 40vw, 100vw"
-          class="photo"
-          loading="eager"
-        />
-      </figure>
-      <div class="about__text">
-        <!-- 2026-12-10 새 작가 소개(src/pages/about.astro)의 영어 번역 초안 -->
-        <h2 class="about__lead">I want to write words that reach people, not words that dazzle.</h2>
-        <p>
-          I love shaping into words what I draw up from life. I enjoy the pleasure of giving form to feelings, and the play of lifting drifting thoughts into reflection. Watching what stirred formlessly inside me meet language and take its own shape, I sometimes feel as if a medal of usefulness were pinned to my heart.
-        </p>
-        <p>
-          It need not be grand, as long as it holds sincerity. Rather than relying on technique, I want to reach someone with writing pressed full of sincerity.
-        </p>
-        <p>
-          If the joy of shaping words is why I write, the wish to reach someone is why I bring into the world writing that would be enough even if only I read it.
-        </p>
-        <section aria-labelledby="links" class="en-links">
-          <h2 id="links" class="section-title">Works &amp; contact</h2>
-          <p>Books and writings (in Korean): <a href="/writing" lang="ko" hreflang="ko">Writing</a></p>
-          <p>Email: <Email /></p>
-        </section>
-      </div>
-    </div>
-  </div>
+<Base lang="en">
+  <HomeView lang="en" />
 </Base>
-
-<style>
-  .about__photo { margin: 0; }
-  .about__text { display: grid; gap: 1.25rem; line-height: 1.75; }
-  .about__lead { font-size: 1.2rem; font-weight: 700; color: var(--mauve-ink); line-height: 1.6; margin-bottom: 0.25rem; }
-  .en-links { margin-top: 1.5rem; }
-  .en-links { display: grid; gap: 0.5rem; }
-  @media (min-width: 48rem) { .about__photo { position: sticky; top: 6rem; } }
-</style>

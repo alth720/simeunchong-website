@@ -1,4 +1,4 @@
-"""Contact 편지지, Open Graph 이미지, 파비콘을 만드는 스크립트.
+"""Contact 편지지, Open Graph 공유 카드(og-card.jpg), 파비콘을 만드는 스크립트.
 사용법: FONT_DIR=<TTF 폴더> python3 scripts/generate-images.py <출력 폴더>
 """
 import random, sys
@@ -60,20 +60,25 @@ flower(px0+120,py0+135,16,'#EBDDE2','#C9AECB')
 flower(px0+188,py0+142,12,'#D2B9D3','#F7F1F4')
 bg.paste(paper,(0,0),paper)
 bg.save(out+'/letter.png')
-# ---- OG 1200x630
-og=Image.new('RGB',(1200,630),'#FCFAF8');od=ImageDraw.Draw(og)
+# ---- OG 공유 카드 1200x630 (2026-12-12): 왼쪽 이름, 오른쪽 작가 사진. 색은 사이트와 같게
+og=Image.new('RGB',(1200,630),'#F5EFF2');od=ImageDraw.Draw(og)
 for y in range(630):
-    t=y/630; c=tuple(int(a+(b-a)*t) for a,b in zip((0xE9,0xDF,0xEC),(0xFC,0xFA,0xF8)))
-    od.line((0,y,1200,y),fill=c)
-fb=font('MaruBuri-Bold.ttf',64); fr=font('MaruBuri-Regular.ttf',34); fe=font('MaruBuri-Regular.ttf',30)
-def ctext(t,y,f,col):
-    w=od.textlength(t,font=f); od.text(((1200-w)/2,y),t,font=f,fill=col)
-ctext('심은총',150,fb,'#3F3842'); ctext('Sim Eunchong',235,fe,'#7E5A7A')
-od.line((560,305,640,305),fill='#D2B9D3',width=3)
-ctext('“글을 빚는 유희 자체가 내가 글을 쓰는 이유라면,',350,fr,'#3F3842')
-ctext('그 글이 누군가에게 닿기를 바라는 마음은',405,fr,'#3F3842')
-ctext('내가 글을 세상에 내어놓는 이유가 됩니다.”',460,fr,'#3F3842')
-og.save(out+'/og.png',optimize=True)
+    t=y/630; c=tuple(int(a+(b-a)*t) for a,b in zip((0xF2,0xEC,0xF4),(0xFB,0xF7,0xF8)))
+    od.line((0,y,600,y),fill=c)
+fb=font('MaruBuri-Bold.ttf',118); fe=font('MaruBuri-Bold.ttf',30)
+od.text((80,215),'심은총',font=fb,fill='#3F3842')
+x=82
+for ch in 'SIM EUNCHONG':
+    od.text((x,375),ch,font=fe,fill='#7E5A7A'); x+=od.textlength(ch,font=fe)+5
+od.line((82,445,142,445),fill='#D2B9D3',width=4)
+ph=Image.open('src/assets/profile.jpg').convert('RGB')
+pw,phh=ph.size; tw,th=600,630
+scale=max(tw/pw,th/phh)*1.0
+ph=ph.resize((round(pw*scale),round(phh*scale)),Image.LANCZOS)
+# 사람이 화면 아래쪽 가운데에 있어 아래쪽 위주로 자름
+left=(ph.width-tw)//2; top=ph.height-th
+og.paste(ph.crop((left,top,left+tw,top+th)),(600,0))
+og.save(out+'/og-card.jpg',quality=86,optimize=True,progressive=True)
 # ---- favicon 512
 fv=Image.new('RGBA',(512,512),(0,0,0,0));fd=ImageDraw.Draw(fv)
 fd.rounded_rectangle((0,0,511,511),110,fill='#EDE4EF')

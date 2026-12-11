@@ -11,7 +11,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),
-      i18n: undefined,
+      // 한국어·영어 짝 페이지를 사이트맵에 함께 표시 (/about ↔ /en/about)
+      i18n: { defaultLocale: 'ko', locales: { ko: 'ko-KR', en: 'en-US' } },
     }),
   ],
   image: {

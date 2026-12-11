@@ -1,42 +1,9 @@
 ---
-import { Image } from 'astro:assets';
+// 한국어판 Contact. 내용은 src/components/views/ContactView.astro 에서 두 언어를 함께 관리합니다.
 import Base from '../layouts/Base.astro';
-import Email from '../components/Email.astro';
-import letter from '../assets/contact-letter.png';
+import ContactView from '../components/views/ContactView.astro';
 ---
 
-<Base title="Contact" description="업무 의뢰, 협업 제안, 일반 문의. 모두 편하게 남겨주세요. 심은총 작가 연락처.">
-  <div class="page container">
-    <h1 class="page-title">Contact</h1>
-    <div class="split contact">
-      <div class="contact__text">
-        <p class="contact__lead">업무 의뢰, 협업 제안, 일반 문의.<br /> 모두 편하게 남겨주세요.</p>
-        <p class="contact__email">
-          <span class="contact__label">전자우편 이메일 :</span>
-          <Email copyButton />
-        </p>
-      </div>
-      <figure class="contact__letter">
-        <Image
-          src={letter}
-          alt="연한 라벤더색 편지지에 ‘함께 나누고 싶은 이야기를 기다립니다.’라고 적혀 있다."
-          widths={[360, 560, 800]}
-          quality={72}
-            sizes="(min-width: 48rem) 45vw, 100vw"
-        />
-      </figure>
-    </div>
-  </div>
+<Base lang="ko" title="Contact" description="업무 의뢰, 협업 제안, 일반 문의. 심은총 작가의 이메일, 네이버 블로그, 인스타그램.">
+  <ContactView lang="ko" />
 </Base>
-
-<style>
-  .contact { align-items: center; }
-  @media (min-width: 48rem) {
-    .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  }
-  .contact__text { display: grid; gap: 1.75rem; }
-  .contact__lead { font-family: var(--font-serif); font-size: clamp(1.2rem, 3vw, 1.55rem); line-height: 1.8; font-weight: 700; color: var(--ink-strong); }
-  .contact__email { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font-size: 1.05rem; }
-  .contact__label { color: var(--ink-soft); }
-  .contact__letter { margin: 0; max-width: 30rem; justify-self: center; width: 100%; }
-</style>
