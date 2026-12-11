@@ -1,56 +1,9 @@
 ---
-import { Image } from 'astro:assets';
+// 한국어판 About. 내용은 src/components/views/AboutView.astro 에서 두 언어를 함께 관리합니다.
 import Base from '../layouts/Base.astro';
-import profile from '../assets/profile.jpg';
+import AboutView from '../components/views/AboutView.astro';
 ---
 
-<Base title="About" description="화려한 글보다 닿는 글을 쓰고 싶어요. 심은총 작가 소개.">
-  <div class="page container">
-    <h1 class="page-title">About</h1>
-    <div class="split about">
-      <figure class="about__photo">
-        <!-- 풍경을 살리기 위해 원본 비율 그대로 (사용자 결정, 2026-12-09) -->
-        <Image
-          src={profile}
-          alt="호숫가 나무 벤치에 앉아 뒤를 돌아보며 미소 짓는 심은총 작가. 뒤로 숲과 집이 보인다."
-          widths={[400, 640, 800]}
-          quality={70}
-          sizes="(min-width: 48rem) 40vw, 100vw"
-          class="photo"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </figure>
-
-      <div class="about__text">
-        <!-- 2026-12-10 새 작가 소개(원문 그대로). 첫 문장은 제목처럼 살짝 크고 진하게 -->
-        <h2 class="about__lead">화려한 글보다 닿는 글을 쓰고 싶어요.</h2>
-        <p>
-          삶에서 길어 올린 것들을 글로 빚어내는 일을 사랑합니다. 감정을 조형하는 재미도, 부유하는 사념을 사유로 끌어올리는 유희도 좋아하고요. 마음속에서 형태 없이 일렁이던 것들이 언어를 만나 제 모양을 갖추어가는 과정을 보고 있자면 쓸모 훈장이 가슴에 박히는 듯한 기분도 들어요.
-        </p>
-        <p>
-          멋들어지지 않아도 좋으니 진심이 깃든 글이기를. 기교를 부리기보다는 진심을 꾹꾹 눌러 담은 글로 누군가에게 닿고 싶어요.
-        </p>
-        <p>
-          글을 빚는 기쁨이 쓰는 이유라면, 누군가에게 닿고 싶은 마음은 나만 읽어도 좋을 글을 굳이 세상에 내어놓는 이유랍니다.
-        </p>
-      </div>
-    </div>
-  </div>
+<Base lang="ko" title="About" description="화려한 글보다 닿는 글을 쓰고 싶어요. 심은총 작가 소개.">
+  <AboutView lang="ko" />
 </Base>
-
-<style>
-  .about__photo { margin: 0; }
-  .about__text { display: grid; gap: 1.25rem; }
-  /* 본문(1.0625rem)보다 살짝만 크게, 진하게, 모브 색 */
-  .about__lead {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--mauve-ink);
-    line-height: 1.6;
-    margin-bottom: 0.25rem;
-  }
-  @media (min-width: 48rem) {
-    .about__photo { position: sticky; top: 6rem; }
-  }
-</style>

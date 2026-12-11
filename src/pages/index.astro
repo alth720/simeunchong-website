@@ -1,59 +1,9 @@
 ---
+// 한국어판 Home. 내용은 src/components/views/HomeView.astro 에서 두 언어를 함께 관리합니다.
 import Base from '../layouts/Base.astro';
+import HomeView from '../components/views/HomeView.astro';
 ---
 
-<Base description="“글을 빚는 유희 자체가 내가 글을 쓰는 이유라면, 그 글이 누군가에게 닿기를 바라는 마음은 내가 글을 세상에 내어놓는 이유가 됩니다.” 심은총 작가의 웹사이트입니다.">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero__inner">
-      <div class="hero__panel">
-      <h1 id="hero-title" class="visually-hidden">심은총 작가</h1>
-      <blockquote class="hero__quote">
-        <p>
-          <span>“글을 빚는 유희 자체가 내가 글을 쓰는 이유라면,</span>
-          <span>그 글이 누군가에게 닿기를 바라는 마음은</span>
-          <span>내가 글을 세상에 내어놓는 이유가 됩니다.”</span>
-        </p>
-      </blockquote>
-      <a class="btn hero__btn" href="/writing">작가의 글 보러가기</a>
-      </div>
-    </div>
-  </section>
+<Base lang="ko">
+  <HomeView lang="ko" />
 </Base>
-
-<style>
-  /* 화면 전체에 아주 연한 보라빛흰색→라벤더피노키오→아이보리 그라데이션 (2026-12-10) */
-  .hero {
-    min-height: calc(100dvh - 4.25rem - 5rem);
-    display: grid;
-    place-items: center;
-    background: linear-gradient(180deg, #f2ecf4 0%, #f7f2f6 55%, #fbf7f8 100%);
-    padding-block: clamp(2.5rem, 8vw, 5rem);
-  }
-  .hero__inner { display: grid; justify-items: center; }
-  .hero__panel {
-    width: min(100%, 52rem);
-    text-align: center;
-    display: grid; justify-items: center;
-    gap: clamp(1.75rem, 4vw, 2.5rem);
-    padding: clamp(2.5rem, 8vw, 4.5rem) clamp(1.25rem, 6vw, 4rem);
-    border-radius: 28px;
-    background: transparent;
-  }
-  .hero__quote { margin: 0; }
-  .hero__quote p {
-    font-family: var(--font-serif);
-    font-size: clamp(1.05rem, 2.6vw, 1.65rem);
-    line-height: 1.95;
-    letter-spacing: 0.01em;
-    color: var(--ink-strong);          /* 본문보다 한 단계 진하게 */
-    font-weight: 700;
-  }
-  /* 의미 단위(구절)마다 줄을 나눔. 좁은 화면에서는 구절 안에서도 단어 단위로 자연스럽게 줄바꿈 */
-  .hero__quote span { display: block; text-wrap: balance; }
-  /* 홈 버튼: 라벤더피노키오로 한 톤 연하게 (차콜 글자 대비 8.6:1) */
-  .hero__btn { background: var(--pinocchio); }
-  .hero__btn:hover { background: var(--mauve-white); }
-  @media (max-width: 30rem) {
-    .hero__btn { padding: 0.45em 1.1em; min-height: 40px; font-size: 0.85rem; }
-  }
-</style>

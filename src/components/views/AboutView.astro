@@ -1,0 +1,61 @@
+---
+// About (한국어·영어 공용). 한국어 원문: about-v2.txt 그대로 (2026-12-10). 영어는 번역 초안.
+import { Image } from 'astro:assets';
+import profile from '../../assets/profile.jpg';
+import type { Lang } from '../../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const text = {
+  ko: {
+    alt: '호숫가 나무 벤치에 앉아 뒤를 돌아보며 미소 짓는 심은총 작가. 뒤로 숲과 집이 보인다.',
+    lead: '화려한 글보다 닿는 글을 쓰고 싶어요.',
+    body: [
+      '삶에서 길어 올린 것들을 글로 빚어내는 일을 사랑합니다. 감정을 조형하는 재미도, 부유하는 사념을 사유로 끌어올리는 유희도 좋아하고요. 마음속에서 형태 없이 일렁이던 것들이 언어를 만나 제 모양을 갖추어가는 과정을 보고 있자면 쓸모 훈장이 가슴에 박히는 듯한 기분도 들어요.',
+      '멋들어지지 않아도 좋으니 진심이 깃든 글이기를. 기교를 부리기보다는 진심을 꾹꾹 눌러 담은 글로 누군가에게 닿고 싶어요.',
+      '글을 빚는 기쁨이 쓰는 이유라면, 누군가에게 닿고 싶은 마음은 나만 읽어도 좋을 글을 굳이 세상에 내어놓는 이유랍니다.',
+    ],
+  },
+  en: {
+    alt: 'Sim Eunchong sitting on a wooden bench by a lake, looking back with a smile, with woods and houses behind.',
+    lead: 'I want to write words that reach people, not words that dazzle.',
+    body: [
+      'I love shaping into words what I draw up from life. I enjoy the pleasure of giving form to feelings, and the play of lifting drifting thoughts into reflection. Watching what stirred formlessly inside me meet language and take its own shape, I sometimes feel as if a medal of usefulness were pinned to my heart.',
+      'It need not be grand, as long as it holds sincerity. Rather than relying on technique, I want to reach someone with writing pressed full of sincerity.',
+      'If the joy of shaping words is why I write, the wish to reach someone is why I bring into the world writing that would be enough even if only I read it.',
+    ],
+  },
+}[lang];
+---
+
+<div class="page container">
+  <h1 class="page-title">About</h1>
+  <div class="split about">
+    <figure class="about__photo">
+      <!-- 풍경을 살리기 위해 원본 비율 그대로 (사용자 결정, 2026-12-09) -->
+      <Image
+        src={profile}
+        alt={text.alt}
+        widths={[400, 640, 800]}
+        quality={70}
+        sizes="(min-width: 48rem) 40vw, 100vw"
+        class="photo"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+    <div class="about__text">
+      <h2 class="about__lead">{text.lead}</h2>
+      {text.body.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</div>
+
+<style>
+  .about__photo { margin: 0; }
+  .about__text { display: grid; gap: 1.25rem; }
+  .about__lead { font-size: 1.2rem; font-weight: 700; color: var(--mauve-ink); line-height: 1.6; margin-bottom: 0.25rem; }
+  :global(html[lang='en']) .about__text { line-height: 1.75; }
+  @media (min-width: 48rem) { .about__photo { position: sticky; top: 6rem; } }
+</style>

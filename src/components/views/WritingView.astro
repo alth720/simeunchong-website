@@ -1,0 +1,220 @@
+---
+// Writing (한국어·영어 공용): 작가가 한 일을 한 목록에 최신순으로 (2026-12-12, Projects 통합)
+// 모바일: 카드 왼쪽에 연혁 선, 날짜는 카드 첫 줄 왼쪽, 이미지 84×112, 작품 소개는 카드 폭 전체
+// PC: 왼쪽 여백에 날짜 열과 연혁 선, 오른쪽 카드, 이미지 120×160, 작품 소개는 글 칸 안, 전체 폭 860px
+import { Image } from 'astro:assets';
+import { WORKS } from '../../data/works';
+import { UI, type Lang } from '../../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const text = {
+  ko: { ongoing: '연재 중', more: '작품 소개 더 보기', less: '접기', read: '밀리로드에서 읽기', coverSoon: '표지 준비 중', site: '밀리로드' },
+  en: { ongoing: 'Ongoing', more: 'Read more about this work', less: 'Show less', read: 'Read on Millie Road', coverSoon: 'Cover coming soon', site: 'Millie Road' },
+}[lang];
+
+// 연도별로 묶음 (최신 연도 먼저)
+const years = [...new Set(WORKS.map((w) => w.year))].sort((a, b) => b - a);
+---
+
+<div class="page container">
+  <h1 class="page-title">Writing</h1>
+
+  {
+    years.map((year) => (
+      <section class="year" aria-labelledby={`y${year}`}>
+        <h2 id={`y${year}`} class="year__title">
+          <span class="tl-dot tl-dot--year" aria-hidden="true" />
+          {year}
+        </h2>
+        <ol class="timeline">
+          {WORKS.filter((w) => w.year === year).map((w, i) => (
+            <li class:list={['tl-item', { 'tl-item--undated': !w.date }]}>
+              <p class="tl-date" aria-hidden="true">{w.date?.[lang]}</p>
+              <span class="tl-dot" aria-hidden="true" />
+              <article class:list={['work', { 'work--has-intro': w.intro }]} aria-labelledby={`w-${w.id}`}>
+                <div class="work__media">
+                  {w.image ? (
+                    <Image
+                      src={w.image}
+                      alt={w.alt[lang]}
+                      widths={[120, 168, 240, 360]}
+                      sizes="(min-width: 48rem) 120px, 84px"
+                      quality={72}
+                      class="work__img"
+                      loading="eager"
+                      fetchpriority={i === 0 ? 'high' : 'auto'}
+                    />
+                  ) : (
+                    <div class="work__img work__img--placeholder" role="img" aria-label={`${w.alt[lang]} (${text.coverSoon})`}>
+                      <span aria-hidden="true">{w.title[lang].replace(/[〈〉《》]/g, '')}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div class="work__head">
+                  {(w.date || w.ongoing) && (
+                    <p class="work__meta">
+                      {w.date && <span class="work__date">{w.date[lang]}</span>}
+                      {w.ongoing && <span class="work__status">● {text.ongoing}</span>}
+                    </p>
+                  )}
+                  <h3 id={`w-${w.id}`} class="work__title">{w.title[lang]}</h3>
+                  {w.subtitle && <p class="work__subtitle">{w.subtitle[lang]}</p>}
+                  {w.summary && <p class="work__summary">{w.summary[lang]}</p>}
+                </div>
+
+                {w.intro && (
+                  <div class="work__intro" id={`intro-${w.id}`}>
+                    <p>{w.intro[lang]}</p>
+                  </div>
+                )}
+
+                {(w.intro || w.link) && (
+                  <div class="work__actions">
+                    {w.intro && (
+                      // 자바스크립트 없이 열고 닫는 HTML 기본 기능(details)
+                      <details class="work__more">
+                        <summary>
+                          <span class="when-closed">{text.more}</span>
+                          <span class="when-open">{text.less}</span>
+                          <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        </summary>
+                      </details>
+                    )}
+                    {w.link && (
+                      <a class="work__read" href={w.link} target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z M12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
+                        <span>{text.read}</span>
+                        <span class="visually-hidden">: {w.title[lang]}{UI.newWindow[lang]}</span>
+                      </a>
+                    )}
+                  </div>
+                )}
+              </article>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  /* ---------- 연혁 선 ---------- */
+  .year { --rail: 9px; --gutter: 30px; max-width: 860px; }
+  .year + .year { margin-top: 3rem; }
+  .year__title {
+    position: relative; display: flex; align-items: center;
+    padding-left: var(--gutter); margin-bottom: 1.25rem;
+    font-size: 1.25rem; color: var(--mauve-ink);
+  }
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 1.25rem; }
+  /* 세로 선: 연도 점에서 마지막 점까지 */
+  .timeline::before {
+    content: ''; position: absolute; top: -1.6rem; bottom: 1.5rem;
+    left: calc(var(--rail) - 1px); width: 2px; background: var(--line);
+  }
+  .tl-item { position: relative; padding-left: var(--gutter); }
+  .tl-dot {
+    position: absolute; left: calc(var(--rail) - 5px); top: 1.55rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--mauve-ink);
+  }
+  .tl-dot--year { top: 50%; transform: translateY(-50%); width: 12px; height: 12px; left: calc(var(--rail) - 6px); }
+  .tl-item--undated .tl-dot { background: var(--paper); border: 2px solid var(--mauve-ink); }
+  .tl-date { display: none; }
+
+  /* ---------- 카드 ---------- */
+  .work {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    grid-template-areas:
+      'media head'
+      'intro intro'
+      'actions actions';
+    column-gap: 1rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .work__media { grid-area: media; }
+  .work__img {
+    width: 84px; height: 112px; object-fit: cover;
+    border-radius: 6px; display: block;
+    box-shadow: 0 6px 14px -10px rgba(63, 56, 66, 0.5);
+  }
+  .work__img--placeholder {
+    display: grid; place-items: center; padding: 0.5rem;
+    background: linear-gradient(160deg, var(--mauve-white), var(--mist));
+    color: var(--mauve-ink); font-size: 0.75rem; line-height: 1.4; text-align: center;
+  }
+  .work__head { grid-area: head; display: grid; gap: 0.25rem; align-content: start; }
+  .work__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.85rem; }
+  .work__date { color: var(--mauve-ink); font-weight: 700; }
+  .work__status { color: var(--mauve-ink); margin-left: auto; white-space: nowrap; font-size: 0.8rem; }
+  .work__title { font-size: 1.15rem; line-height: 1.45; color: var(--ink-strong); }
+  .work__subtitle { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; }
+  .work__summary { font-size: 0.95rem; line-height: 1.7; }
+
+  /* 긴 작품 소개: 처음엔 두 줄만, '작품 소개 더 보기'를 누르면 전체 */
+  .work__intro { grid-area: intro; margin-top: 1rem; font-size: 0.95rem; line-height: 1.8; color: var(--ink); }
+  .work__intro p {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  }
+  .work:has(.work__more[open]) .work__intro p { -webkit-line-clamp: unset; line-clamp: unset; display: block; }
+
+  /* 누르는 것은 모두 오른쪽. '작품 소개 더 보기'는 '밀리로드에서 읽기' 바로 위 */
+  .work__actions {
+    grid-area: actions;
+    display: grid; justify-items: end; gap: 0.15rem;
+    margin-top: 0.9rem; padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+  .work__more summary {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    min-height: 40px; cursor: pointer; list-style: none;
+    color: var(--ink-soft); font-size: 0.9rem;
+  }
+  .work__more summary::-webkit-details-marker { display: none; }
+  .work__more summary:hover { color: var(--ink); }
+  .work__more .when-open { display: none; }
+  .work__more[open] .when-open { display: inline; }
+  .work__more[open] .when-closed { display: none; }
+  .work__more[open] svg { transform: rotate(180deg); }
+  .work__read {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    min-height: 40px; color: var(--mauve-ink); font-size: 0.9rem;
+  }
+  .work__read:hover { color: var(--ink); }
+
+  /* ---------- PC ---------- */
+  @media (min-width: 48rem) {
+    .year { --rail: 104px; --gutter: 128px; }
+    .year__title { padding-left: 0; width: calc(var(--rail) - 14px); justify-content: flex-end; }
+    .tl-dot--year { left: auto; right: -20px; }
+    .tl-date {
+      display: block; position: absolute; left: 0; top: 1.15rem; width: calc(var(--rail) - 16px);
+      text-align: right; font-size: 0.85rem; line-height: 1.5; color: var(--mauve-ink); font-weight: 700;
+    }
+    .work {
+      grid-template-columns: 120px minmax(0, 1fr);
+      grid-template-areas:
+        'media head'
+        'media intro'
+        'media actions';
+      grid-template-rows: auto auto 1fr;
+      column-gap: 1.5rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .work__img { width: 120px; height: 160px; }
+    /* PC에서는 날짜가 왼쪽 열에 보이므로 카드 안 날짜는 화면에서만 숨김(화면 읽기 프로그램은 읽음) */
+    .work__date { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .work__meta:not(:has(.work__status)) { position: absolute; }
+    .work__title { font-size: 1.25rem; }
+    .work__intro { margin-top: 0.75rem; }
+    .work__actions { align-self: end; }
+  }
+</style>
